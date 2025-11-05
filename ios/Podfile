@@ -1,0 +1,60 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+# ---- Hermes local cache (prevents re-downloading every pod install) ----
+require 'fileutils'
+hermes_version = '0.81.4' # match your RN artifacts version from the logs
+cache_dir = File.expand_path('.rncache', __dir__)  # keep cache inside ios/.rncache
+FileUtils.mkdir_p(cache_dir) unless File.directory?(cache_dir)
+
+ENV['HERMES_ENGINE_TARBALL_PATH'] ||= File.join(
+  cache_dir, "react-native-artifacts-#{hermes_version}-hermes-ios-debug.tar.gz"
+)
+ENV['HERMES_ENGINE_TARBALL_PATH_RELEASE'] ||= File.join(
+  cache_dir, "react-native-artifacts-#{hermes_version}-hermes-ios-release.tar.gz"
+)
+# -----------------------------------------------------------------------
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+target 'simhasth' do
+  config = use_native_modules!
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    :hermes_enabled => false,   # you’re opting for JSC; cache keeps Hermes from re-downloading
+    :fabric_enabled => true,
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  # Keep Reanimated explicit:
+  pod 'RNReanimated', :path => '../node_modules/react-native-reanimated'
+
+  # ✅ Correct pod name for Worklets Core:
+
+  post_install do |installer|
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false
+    )
+
+    # (Optional) Xcode 15+ warnings cleanup, if you want:
+    installer.pods_project.targets.each do |t|
+      t.build_configurations.each do |bc|
+        bc.build_settings['CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER'] = 'NO'
+      end
+    end
+  end
+end

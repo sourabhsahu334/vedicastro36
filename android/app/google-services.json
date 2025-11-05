@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "5008737399",
+    "project_id": "amnews-319d5",
+    "storage_bucket": "amnews-319d5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:5008737399:android:ffc0511ff607e75f413272",
+        "android_client_info": {
+          "package_name": "com.news3am"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCV3XdWJvF9D-8TNRf7R0D-8_1jwWPbRkQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
