@@ -14,9 +14,9 @@ const Splash = ({navigation}) => {
     const json = await AsyncStorage.getItem('user');
         const user = json ? JSON.parse(json) : null;
          if(user){
-          return navigation.replace("Tabs");
+          return navigation.replace("Welcome");
         }else{
-          navigation.replace('Tabs')
+          navigation.replace('Welcome')
          }
   }, 2500);
   

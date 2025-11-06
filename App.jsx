@@ -5,6 +5,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Log from './Src/Pages/Login';
 import Hom from './Src/Pages/Home';
+import Welcome from './Src/Pages/Welcome';
 // Screens
 // import Home from './Src/Pages/Home';
 import Splash from './Src/Pages/Splash';
@@ -94,6 +95,8 @@ const App = () => {
         <Stack.Screen options={{ headerShown: false }} name="Splash" component={Splash} />
                 <Stack.Screen options={{ headerShown: false }} name="OTP" component={Log} />
                 <Stack.Screen options={{ headerShown: false }} name="Home" component={HomeScreen} />
+                                <Stack.Screen options={{ headerShown: false }} name="Welcome" component={Welcome} />
+
                 <Stack.Screen options={{ headerShown: false }} name="Detailpage" component={NewsDetailScreen} />
 
         {/* <Stack.Screen options={{ headerShown: false }} name="Profile" component={UserProfile} />
