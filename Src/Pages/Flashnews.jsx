@@ -76,7 +76,7 @@ export default function FlashNewsScreen({navigation}) {
   }
 
   return (
-    <View style={{ flex: 1, width: "100%" }}>
+    <View style={{ flex: 1, width: "100%" ,backgroundColor:"#f9f9f9"}}>
       <Pageheader navigation={navigation} />
       <FlatList
         data={data}

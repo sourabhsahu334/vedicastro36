@@ -10,6 +10,7 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
 } from "react-native";
+import theme from "../../utils/theme";
 
 const { width } = Dimensions.get("window");
 
@@ -63,7 +64,9 @@ const OnboardingCarousel = ({navigation}) => {
         onScroll={handleScroll}
         renderItem={({ item }) => (
           <View style={styles.slide}>
-            <Text style={styles.text}>{item.title}</Text>
+            <View style={{backgroundColor:'rgba(0,0,0,.1)',width:'100%',paddingVertical:10,borderRadius:10,paddingHorizontal:10}}>
+              <Text  style={styles.text}>{item.title}</Text>
+            </View>
 
             <Image
               source={item.image}
@@ -128,7 +131,7 @@ const styles = StyleSheet.create({
   text: {
     color: "black",
     opacity: 0.7,
-    fontSize: 28,
+    fontSize: 25,
     fontWeight: "700",
     textAlign: "center",
     marginBottom: 20,
