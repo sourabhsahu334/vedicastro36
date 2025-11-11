@@ -85,7 +85,7 @@ const HomeScreen = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar backgroundColor="#F7F8FA" barStyle="dark-content" />
-      <Pageheader/>
+      <Pageheader navigation={navigation}/>
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         {/* 🔥 Trending Carousel */}
         <Text style={[styles.sectionTitle,{marginTop:0}]}>Trending</Text>

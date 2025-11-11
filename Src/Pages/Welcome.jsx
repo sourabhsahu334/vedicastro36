@@ -23,7 +23,7 @@ const COLORS = {
 const slides = [
   {
     id: "1",
-    image: require("../../assets/1.png"),
+    image: require("../../assets/3.png"),
     title: "We are not like old school news",
   },
   {
@@ -33,7 +33,7 @@ const slides = [
   },
   {
     id: "3",
-    image: require("../../assets/3.png"),
+    image: require("../../assets/1.png"),
     title: "Flash news for quick update",
   },
 ];
@@ -121,14 +121,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   image: {
-    width: width * 0.8,
+    width: width * 0.6,
     height: 300,
     marginBottom: 20,
   },
   text: {
     color: "black",
     opacity: 0.7,
-    fontSize: 40,
+    fontSize: 28,
     fontWeight: "700",
     textAlign: "center",
     marginBottom: 20,
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   },
   timeText: {
     color: COLORS.background,
-    fontSize: 30,
+    fontSize: 25,
     fontWeight: "700",
     opacity: 0.7,
   },

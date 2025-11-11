@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import Pageheader from "../components/Header";
 
-export default function AboutLinksScreen() {
+export default function AboutLinksScreen({navigation}) {
   const openLink = (url) => {
     Linking.openURL(url).catch((err) =>
       console.error("Failed to open URL:", err)
@@ -18,7 +18,7 @@ export default function AboutLinksScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Pageheader />
+      <Pageheader navigation={navigation} />
 
       <View style={styles.content}>
         <TouchableOpacity

@@ -16,7 +16,7 @@ import axios from "axios";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import Pageheader from "../components/Header";
 
-const NewsDetailScreen = ({ route }) => {
+const NewsDetailScreen = ({ route,navigation }) => {
   const { PostId } = route.params;
   const [news, setNews] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -82,7 +82,7 @@ const openLink = (url) => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-            <Pageheader/>
+            <Pageheader navigation={navigation}/>
 
       <ScrollView
         style={styles.container}

@@ -26,6 +26,7 @@ import HomeScreen from './Src/Pages/Home';
 import NewsDetailScreen from './Src/Pages/Detailpage';
 import Flashnews from './Src/Pages/Flashnews';
 import About from './Src/Pages/About';
+import Search from './Src/Pages/Search';
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 
@@ -64,6 +65,7 @@ function MainTabs() {
         component={Hom}
         options={{ tabBarLabel: 'News' }}
       />
+     
      <Tab.Screen
         name="Flashnews"
         component={Flashnews}
@@ -96,7 +98,7 @@ const App = () => {
                 <Stack.Screen options={{ headerShown: false }} name="OTP" component={Log} />
                 <Stack.Screen options={{ headerShown: false }} name="Home" component={HomeScreen} />
                                 <Stack.Screen options={{ headerShown: false }} name="Welcome" component={Welcome} />
-
+      <Stack.Screen options={{ headerShown: false }} name="Search" component={Search} />
                 <Stack.Screen options={{ headerShown: false }} name="Detailpage" component={NewsDetailScreen} />
 
         {/* <Stack.Screen options={{ headerShown: false }} name="Profile" component={UserProfile} />

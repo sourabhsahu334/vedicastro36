@@ -20,7 +20,7 @@ import Pageheader from "../components/Header";
 const height = Dimensions.get("window").height - 45;
 const width = Dimensions.get("window").width;
 
-export default function FlashNewsScreen() {
+export default function FlashNewsScreen({navigation}) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const bounceAnim = useRef(new Animated.Value(0)).current;
@@ -77,7 +77,7 @@ export default function FlashNewsScreen() {
 
   return (
     <View style={{ flex: 1, width: "100%" }}>
-      <Pageheader />
+      <Pageheader navigation={navigation} />
       <FlatList
         data={data}
         renderItem={({ item }) => (
