@@ -84,13 +84,13 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.news3am"
+    namespace "com.VaidicAstro"
     defaultConfig {
-        applicationId "com.news3am"
+        applicationId "com.VaidicAstro"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
-        versionName "3.0"
+        versionCode 4
+        versionName "4.0"
     }
     signingConfigs {
         debug {

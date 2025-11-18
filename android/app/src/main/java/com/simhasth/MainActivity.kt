@@ -1,4 +1,4 @@
-package com.news3am
+package com.VaidicAstro
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

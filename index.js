@@ -1,101 +1,100 @@
-// index.js
-import { AppRegistry, Platform } from 'react-native';
-import App from './App';
-import notifee, { AndroidImportance } from '@notifee/react-native'; // ok on both, but we’ll only use Android APIs
-import { name as appName } from './app.json';
-
 /**
- * ANDROID-ONLY: Create a default notification channel.
+ * @format
  */
-async function createNotificationChannelAndroid() {
-  if (Platform.OS !== 'android') return;
-  await notifee.createChannel({
+
+import {AppRegistry, StatusBar, Platform, View} from 'react-native';
+import   App, { navigate } from './App.js';
+import {name as appName} from './app.json';
+import messaging from '@react-native-firebase/messaging';
+import { Provider } from 'react-redux';
+import store from './Src/redux/store';
+import notifee ,{EventType} from "@notifee/react-native"
+import { UserAuthContextProvider } from './Src/context/UserAuthContext.js';
+// import RNUxcam from 'react-native-ux-cam';
+
+// ✅ NEW: Safe area provider to guard top/bottom insets globally
+import {
+  SafeAreaProvider,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
+
+
+// import App from './Video';
+
+async function onMessageReceived(message) {
+  const channelId = await notifee.createChannel({
     id: 'default',
     name: 'Default Channel',
-    importance: AndroidImportance.HIGH,
+  });
+  notifee.displayNotification({
+    title: 'Notification',
+    body: message?.notification?.body || "Astrologer accepeted your request",
+    android: {
+      channelId,
+      // actions: [
+      //   {
+      //     title: 'Yes',
+      //     pressAction: {
+      //       id: 'yes',
+      //       mainComponent: 'Default Channel',
+      //     },
+      //   },
+      //   {
+      //     title: 'No',
+      //     pressAction: {
+      //       id: 'no',
+      //     },
+      //   },
+      // ],
+    },
   });
 }
 
-/**
- * ANDROID-ONLY: Register foreground message handler (lazy-import messaging).
- */
-async function registerForegroundHandlerAndroid() {
-  if (Platform.OS !== 'android') return;
-  const messaging = (await import('@react-native-firebase/messaging')).default;
-
-  messaging().onMessage(async remoteMessage => {
-    console.log('📩 (FG) Android message:', remoteMessage);
-    await notifee.displayNotification({
-      title: remoteMessage.notification?.title,
-      body: remoteMessage.notification?.body,
-      android: {
-        channelId: 'default',
-        importance: AndroidImportance.HIGH,
-        pressAction: { id: 'default' },
-      },
-    });
-  });
-}
-
-/**
- * ANDROID-ONLY: Background message handler (must be top-level but guarded).
- * NOTE: We still define it, but only attach on Android via dynamic import.
- */
-function setBackgroundHandlerAndroid() {
-  if (Platform.OS !== 'android') return;
-
-  // Wrap inside an IIFE to use dynamic import at runtime
-  (async () => {
-    const messaging = (await import('@react-native-firebase/messaging')).default;
-
-    messaging().setBackgroundMessageHandler(async remoteMessage => {
-      console.log('📩 (BG) Android message:', remoteMessage);
-      await notifee.displayNotification({
-        title: remoteMessage.notification?.title,
-        body: remoteMessage.notification?.body,
-        android: {
-          channelId: 'default',
-          importance: AndroidImportance.HIGH,
-        },
-      });
-    });
-  })();
-}
-
-/**
- * ANDROID-ONLY: Request permission + get token.
- */
-async function requestFcmPermissionAndTokenAndroid() {
-  if (Platform.OS !== 'android') return;
-  const messaging = (await import('@react-native-firebase/messaging')).default;
-
-  const authStatus = await messaging().requestPermission();
-  const enabled =
-    authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-    authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-
-  if (enabled) {
-    const token = await messaging().getToken();
-    console.log('🔑 Android FCM Token:', token);
+notifee.onForegroundEvent(async ({ type, detail }) => {
+  if (type === EventType.ACTION_PRESS &&  detail.pressAction.id=="yes") {
+    console.log(detail?.pressAction,EventType.ACTION_PRESS,type)
+    navigate("Profile",{AstrologerId:5})
   }
-}
-
-/**
- * Initialize notifications (Android only).
- * iOS: does nothing—no messaging import or calls.
- */
-async function initializeNotifications() {
-  if (Platform.OS !== 'android') return;
-
-  await createNotificationChannelAndroid();
-  await requestFcmPermissionAndTokenAndroid();
-  await registerForegroundHandlerAndroid();
-  setBackgroundHandlerAndroid();
-}
-
-// Run setup before app starts
-initializeNotifications().catch(err => {
-  console.warn('Notification init skipped/failed:', err);
+});
+notifee.onBackgroundEvent(async ({ type, detail }) => {
+  // if (type === EventType.ACTION_PRESS && detail.pressAction.id) {
+  console.log(detail?.notification?.data?.id,detail)
+  navigate("Profile",{AstrologerId:5,})
+  // }
 });
 
-AppRegistry.registerComponent(appName, () => App);
+messaging().onMessage(onMessageReceived);
+messaging().setBackgroundMessageHandler(onMessageReceived);
+
+// ✅ NEW: One-time global guard component to apply safe-area padding
+function EdgeToEdgeGuard({children}) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{flex: 1, paddingTop: insets.top, paddingBottom: insets.bottom}}>
+      {children}
+    </View>
+  );
+}
+
+const ReduxWrap =()=>( // <— kept same name
+  <Provider store={store}>
+    <UserAuthContextProvider>
+      {/* ✅ NEW: Provide safe area context once for whole app */}
+      <SafeAreaProvider>
+        {/* ✅ NEW: Make status bar opaque so content doesn't slide underneath */}
+       <StatusBar
+  translucent={false}
+  backgroundColor="#000000"
+  barStyle="light-content"
+/>
+
+        {/* ✅ NEW: Global top/bottom inset padding */}
+        <EdgeToEdgeGuard>
+          <App/>
+        </EdgeToEdgeGuard>
+      </SafeAreaProvider>
+    </UserAuthContextProvider>
+  </Provider>
+)
+
+AppRegistry.registerComponent(appName, () => ReduxWrap);

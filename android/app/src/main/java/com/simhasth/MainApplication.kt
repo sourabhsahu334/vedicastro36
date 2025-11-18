@@ -1,4 +1,4 @@
-package com.news3am
+package com.VaidicAstro
 
 import android.app.Application
 import com.facebook.react.PackageList
