@@ -264,7 +264,7 @@ const VideoSocket = ({ route, navigation }) => {
     try {
       const {data} = await axios.get(
         Global.BASE_URL +
-          `endChat&userId=${userId||10}&astrologerId=${AstrologerId||4}&roomId=${roomId||'txn89667355'}&time=${timeLeft}&type=video`,
+          `endChat&userId=${userId||10}&astrologerId=${AstrologerId||4}&roomId=${roomId||'txn89667355'}&time=${300-timeLeft}&type=video`,
       )
     } catch (error) {
       console.log('end caht api', error)

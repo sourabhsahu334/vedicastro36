@@ -90,7 +90,7 @@ const Horoscope = ({navigation}) => {
   const fetch3 = async () => {
     const params = {
       zodiac: number,
-      year: date,
+      year: new Date().getFullYear(),
       show_same: true,
       api_key: 'c7cd440e-d66f-5f58-ad49-851639299609',
       lang: lang,
@@ -357,6 +357,7 @@ const Horoscope = ({navigation}) => {
     const randomColor = lightColors[Math.floor(Math.random() * lightColors.length)];
 
     return (
+      data?.response.bot_response[key].split_response?
       <View key={key} style={[styles.responseItem, { borderColor: 'rgba(0,0,0,.3)', elevation:1, backgroundColor: randomColor,paddingHorizontal:15,paddingVertical:15 }]}>
         <Text style={[styles.responseTitle, { letterSpacing: 3 }]}>
           {key?.toUpperCase()?.replace('_', ' ')}
@@ -364,7 +365,7 @@ const Horoscope = ({navigation}) => {
         <Text style={styles.responseText}>
           {data?.response.bot_response[key].split_response}
         </Text>
-      </View>
+      </View>:null
     );
   })}
 </View>

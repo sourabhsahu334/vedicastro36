@@ -12,6 +12,7 @@ import Fontist from 'react-native-vector-icons/Fontisto.js';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { navigate } from '../../App.js';
 import { globalStyles } from '../utils/GlobalStyles.js';
+import { useRoute } from '@react-navigation/native';
 
 const styles = StyleSheet.create({
   bottomNavContainer: {
@@ -70,6 +71,14 @@ const BottomNav = () => {
   const nav = useSelector(({ nav }) => nav?.nav);
   const dispatch = useDispatch();
   const focus = useIsFocused();
+  const route = useRoute();
+
+  React.useEffect(() => {
+    const validTabs = ['Home', 'Chat', 'Video', 'Call', 'Shop', 'Puja'];
+    if (focus && validTabs.includes(route.name)) {
+      dispatch(addNavREf(route.name));
+    }
+  }, [focus, route.name]);
 
   return (
     <View style={styles.bottomNavContainer}>

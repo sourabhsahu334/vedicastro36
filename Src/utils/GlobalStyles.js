@@ -36,8 +36,8 @@ export const  globalStyles = {
     text:{
       color:"black",
       fontFamily:Family.Medium,
-      fontSize:16,
-      fontWeight:"bold"
+      fontSize:15,
+      // fontWeight:"bold"
     },
     textInput:{
       color:"black",

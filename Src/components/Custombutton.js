@@ -24,7 +24,7 @@ export const CustomButton = ({
       onPress={onPressfuntion}
       style={{
         backgroundColor: bg ? bg : theme.colors.buttonBG,
-        opacity: 0.9,
+        // opacity: 0.9,
         width: width ? width : '100%',
         height: 45,
         borderRadius: 10,

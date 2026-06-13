@@ -13,17 +13,18 @@ import {
   FlatList,
   KeyboardAvoidingView,
   Platform,
+  Keyboard,
 } from 'react-native';
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
-import React, {useState, useCallback, useEffect, useRef} from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import firestore from '@react-native-firebase/firestore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Colours from '../Assets/Colours';
 import Icon from 'react-native-vector-icons/dist/FontAwesome';
 import Family from '../Utilities/Family';
 import Global from '../Utilities/Global';
-import {ClockIcon} from 'react-native-heroicons/outline';
+import { ClockIcon } from 'react-native-heroicons/outline';
 import { io } from 'socket.io-client'; // Import socket.io-client
 import { RenderIcon } from './RenderIcon';
 import theme from '../utils/theme';
@@ -34,7 +35,7 @@ import { globalStyles } from '../utils/GlobalStyles';
 // Create socket instance
 const socket = io('https://nodesocket.indutechit.com/');
 
-const Chat = ({navigation, route}) => {
+const Chat = ({ navigation, route }) => {
   const AstrologerId = route?.params?.AstrologerId || 4;
   const RoomId = route.params?.RoomId || "roomid1256";
   const [messages, setMessages] = useState([]);
@@ -103,11 +104,11 @@ const Chat = ({navigation, route}) => {
     };
   }, []);
 
-  useEffect(()=>{
+  useEffect(() => {
     if (timeLeft == 60) {
       fetch(
         Global.BASE_URL +
-          `checkBalance&userId=${userID}&astrologerId=${AstrologerId}&time=${CurrentTime}`,
+        `checkBalance&userId=${userID}&astrologerId=${AstrologerId}&time=${CurrentTime}`,
       ).then(res => {
         res.json().then(data => {
           if (data.response.status == 1) {
@@ -116,7 +117,7 @@ const Chat = ({navigation, route}) => {
           } else {
             fetch(
               Global.BASE_URL +
-                `endChat&userId=${userID}&astrologerId=${AstrologerId}&roomId=${RoomId}&time=${300-CurrentTime}type=chat`,
+                `endChat&userId=${userID}&astrologerId=${AstrologerId}&roomId=${RoomId}&time=${300 - timeLeft}&type=chat`,
             )
               .then(res => {
                 res.json().then(data => {
@@ -130,7 +131,7 @@ const Chat = ({navigation, route}) => {
         });
       });
     }
-  },[timeLeft]);
+  }, [timeLeft]);
 
   useEffect(() => {
     const querySnapshot = firestore()
@@ -142,7 +143,7 @@ const Chat = ({navigation, route}) => {
     const unsubscribe = querySnapshot.onSnapshot(snapshot => {
       const allMessage = [];
       snapshot.docs.map(snap => {
-        allMessage.push({...snap.data(), createdAt: snap.data().createdAt.toDate()});
+        allMessage.push({ ...snap.data(), createdAt: snap.data().createdAt.toDate() });
       });
 
       if (allMessage.length === 0) {
@@ -173,7 +174,7 @@ const Chat = ({navigation, route}) => {
   const submitReview = async () => {
     const response = await fetch(
       Global.BASE_URL +
-        `reviewAdd&room=${RoomId}&review=${Review}&star=${Rating}`,
+      `reviewAdd&room=${RoomId}&review=${Review}&star=${Rating}`,
     );
     const data = response.json();
     ToastAndroid.show('Review Submitted', ToastAndroid.SHORT);
@@ -189,7 +190,7 @@ const Chat = ({navigation, route}) => {
   const StopChat = async () => {
     fetch(
       Global.BASE_URL +
-        `endChat&userId=${userID}&astrologerId=${AstrologerId}&roomId=${RoomId}&time=${300-CurrentTime}`,
+      `endChat&userId=${userID}&astrologerId=${AstrologerId}&roomId=${RoomId}&time=${300 - timeLeft}`,
     ).then(res => {
       res.json().then(val => {
         if (val.response.status == 1) {
@@ -212,7 +213,7 @@ const Chat = ({navigation, route}) => {
           onPress: () => null,
           style: 'cancel',
         },
-        {text: 'YES', onPress: () => StopChat()},
+        { text: 'YES', onPress: () => StopChat() },
       ]);
       return true;
     };
@@ -228,12 +229,12 @@ const Chat = ({navigation, route}) => {
   useEffect(() => {
     fetch(
       Global.BASE_URL +
-        `astrologerProfile&astrologerId=${encodeURIComponent(AstrologerId)}`,
+      `astrologerProfile&astrologerId=${encodeURIComponent(AstrologerId)}`,
     )
       .then(response => response.json())
       .then(responseJson => {
         setastrologer(responseJson.response);
-      }).catch((er)=>console.log(er,"er"));
+      }).catch((er) => console.log(er, "er"));
 
     AsyncStorage.getItem('UserID').then(value => {
       setUserID(value);
@@ -260,6 +261,24 @@ const Chat = ({navigation, route}) => {
     setCurrentTime(CurrentTime + 300);
   }, []);
 
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+
+  useEffect(() => {
+    const showSubscription = Keyboard.addListener("keyboardDidShow", (e) => {
+      setKeyboardHeight(e.endCoordinates.height);
+    });
+
+    const hideSubscription = Keyboard.addListener("keyboardDidHide", () => {
+      setKeyboardHeight(0);
+    });
+
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
+
+
   const renderFooter = () => {
     if (isTyping) {
       return (
@@ -277,7 +296,7 @@ const Chat = ({navigation, route}) => {
       .doc(RoomId)
       .onSnapshot(documentSnapshot => {
         if (documentSnapshot.data() !== undefined) {
-          const {chatStatus} = documentSnapshot.data();
+          const { chatStatus } = documentSnapshot.data();
           if (chatStatus == 'completed') {
             setisInputDisabled(true);
             setmodal(true);
@@ -308,7 +327,7 @@ const Chat = ({navigation, route}) => {
 
   const fetchUserList = async () => {
     return fetch(
-      `https://www.radicalone.co.in/astrobay/api/activity.php?method=myProfiles&astrologerId=${AstrologerId|4}`,
+      `https://www.radicalone.co.in/astrobay/api/activity.php?method=myProfiles&astrologerId=${AstrologerId | 4}`,
     )
       .then(response => response.json())
       .then(responseJson => {
@@ -330,35 +349,36 @@ const Chat = ({navigation, route}) => {
           paddingHorizontal: 10,
           marginTop: -10,
           padding: 10,
+          marginBottom: 30,
         }}>
-        <Text style={{color: 'red', textAlign: 'justify', fontSize: 13}}>
+        <Text style={{ color: 'red', textAlign: 'justify', fontSize: 13 }}>
           This is an automated messages. Chat has been ended .
         </Text>
       </View>
     ) : (
-      <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, paddingBottom: (keyboardHeight > 0 && Platform.Version >= 34) ? keyboardHeight + 30 : 40, }}>
         <TextInput
-  style={{
-    flex: 1,
-    borderWidth: 1,
-    borderColor: 'gray',
-    borderRadius: 20,
-    paddingHorizontal: 15,
-    marginRight: 10,
-    minHeight: 40, // Set a minimum height
-    color: 'black',
-    textAlignVertical: 'top', // Align text to the top
-  }}
-  placeholder="Type a message"
-  value={inputText}
-  onChangeText={handleTyping}
-  placeholderTextColor={'black'}
-  onSubmitEditing={onSend}
-  multiline={true} // Enable multiline input
-/>
+          style={{
+            flex: 1,
+            borderWidth: 1,
+            borderColor: 'gray',
+            borderRadius: 20,
+            paddingHorizontal: 15,
+            marginRight: 10,
+            minHeight: 40, // Set a minimum height
+            color: 'black',
+            textAlignVertical: 'top', // Align text to the top
+          }}
+          placeholder="Type a message"
+          value={inputText}
+          onChangeText={handleTyping}
+          placeholderTextColor={'black'}
+          onSubmitEditing={onSend}
+          multiline={true} // Enable multiline input
+        />
 
         <TouchableOpacity onPress={onSend}>
-          <RenderIcon iconfrom={"MaterialIcons"} iconName={'send'} iconColor={theme.colors.primary} iconSize={20}/>
+          <RenderIcon iconfrom={"MaterialIcons"} iconName={'send'} iconColor={theme.colors.primary} iconSize={20} />
         </TouchableOpacity>
       </View>
     );
@@ -386,15 +406,12 @@ const Chat = ({navigation, route}) => {
   };
 
   return (
- <KeyboardAwareScrollView
-    style={{ flex: 1 }}
-    contentContainerStyle={{ flexGrow: 1 }}
-    enableOnAndroid={true}
-    extraScrollHeight={80}   // important! keeps input above keyboard
-    keyboardOpeningTime={0}
-  >
-    
-            <View style={[globalStyles.rowflex, { paddingLeft: 15 }]}>
+    <View
+      style={{ flex: 1 }}
+
+    >
+
+      <View style={[globalStyles.rowflex, { paddingLeft: 15 }]}>
         <Text style={[globalStyles.text]}>{astrolgoer?.profileName}</Text>
         <TouchableOpacity
           onPress={() => StopChat()}
@@ -601,20 +618,25 @@ const Chat = ({navigation, route}) => {
         </View>
       </View>
       <View style={{ flex: 1 }}>
-  <FlatList
-    data={messages}
-    renderItem={renderMessage}
-    keyExtractor={(item) => item._id}
-    inverted
-    contentContainerStyle={{ paddingBottom: 20, flexGrow: 1 }}
-    style={{ flex: 1 }}
-  />
-  {renderInputToolbar()}
-</View>
+        <FlatList
+          data={messages}
+          renderItem={renderMessage}
+          keyExtractor={(item) => item._id}
+          inverted
+          contentContainerStyle={{ paddingBottom: 20, flexGrow: 1 }}
+          style={{ flex: 1 }}
+        />
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "android" ? "height" : "padding"}
+          keyboardVerticalOffset={0}
+        >
+          {renderInputToolbar()}
+        </KeyboardAvoidingView>
+      </View>
 
 
- </KeyboardAwareScrollView>
-  // </KeyboardAvoidingView>
+    </View>
+    // </KeyboardAvoidingView>
   );
 };
 

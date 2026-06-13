@@ -67,7 +67,7 @@ const Mycart = () => {
 
               console.log(totalPrice,data?.map((item)=>{return item?.productId})?.toString())
                             const payment = await startpay(totalPrice);
-              if(payment){
+              if(payment && payment.status){
  const res= await axios.get("https://vaidikworldastrology.com/api/activity.php/",{params:{
                 method:"placeOrder",
                 amount:totalPrice,

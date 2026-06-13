@@ -29,12 +29,12 @@ const KundliDetails = ({ navigation, route }) => {
   const [Selected, setSelected] = useState(1);
   const [Lagna, setLagna] = useState([]);
   const [Navamsa, setNavamsa] = useState();
-  const [ antardash,setAntardasha]=useState()
-  const [alldasha,setAlldasha]=useState()
-  const [selecteddasha,setSelecteddasha]=useState('mahadasha')
+  const [antardash, setAntardasha] = useState()
+  const [alldasha, setAlldasha] = useState()
+  const [selecteddasha, setSelecteddasha] = useState('mahadasha')
   const [Transit, setTransit] = useState([]);
   const [DivisionalSelect, setDivisionalSelect] = useState(1);
-  const [lang,setLang]=useState('hi');
+  const [lang, setLang] = useState('hi');
   const [isHindi, setIsHindi] = useState(false);  // Toggle state for Hindi
 
   // Function to toggle between languages
@@ -62,13 +62,13 @@ const KundliDetails = ({ navigation, route }) => {
   const [Kalsarpa, setKalsarpa] = useState();
   const [mangal, setMangal] = useState();
   const [manglik, setManglik] = useState();
-  const [division,setDivision]=useState(false);
+  const [division, setDivision] = useState(false);
   const [pitra, setPitra] = useState();
   const [papasmaya, setPapasmaya] = useState();
-  const [gems,setGems]=useState()
+  const [gems, setGems] = useState()
   const [PlanetData, setPlanetData] = useState([]);
-  const [dasha,setDasha]=useState()
-  const [dasha2,setDasha2]=useState()
+  const [dasha, setDasha] = useState()
+  const [dasha2, setDasha2] = useState()
 
   const [GhatChakra, setGhatChakra] = useState({});
   const [NumeroTable, setNumeroTable] = useState({});
@@ -101,7 +101,7 @@ const KundliDetails = ({ navigation, route }) => {
     month: month,
     year: year,
     hour: hour,
-    lang:lang,
+    lang: lang,
     min: minute,
     lat: lat,
     lon: lon,
@@ -178,7 +178,7 @@ const KundliDetails = ({ navigation, route }) => {
 
 
 
- 
+
     // { "value": "chalit", "name": "chalit" },
     // { "value": "kp_chalit", "name": "kpchalit" }
   ]
@@ -202,31 +202,31 @@ const KundliDetails = ({ navigation, route }) => {
     { value: "D45", name: "D45 Akshavedamsa", hindiName: "डी45 अक्षवेदांश" },
     { value: "D60", name: "D60 Shashtiamsa", hindiName: "डी60 षष्टांश" }
   ];
-  
-  
-    const shareLink = async () => {
-      const options = {
-        title: 'Check out My birth chart report (kundli) here',
-        message: ` Check out My birth chart report (kundli) here - https://vaidikworldastrology.com/kundali-details-page1.php?kundli_id=${route?.params?.shareId} you can also generate your kundli fo free on Vaidik World Astrology.`,
-        // url: ``, // Replace with your link
-      };
-  
-      try {
-        await Share.open(options);
-      } catch (error) {
-        console.log('Error sharing:', error);
-      }
+
+
+  const shareLink = async () => {
+    const options = {
+      title: 'Check out My birth chart report (kundli) here',
+      message: ` Check out My birth chart report (kundli) here - https://vaidikworldastrology.com/kundali-details-page1.php?kundli_id=${route?.params?.shareId} you can also generate your kundli fo free on Vaidik World Astrology.`,
+      // url: ``, // Replace with your link
     };
-  
+
+    try {
+      await Share.open(options);
+    } catch (error) {
+      console.log('Error sharing:', error);
+    }
+  };
+
   const chatcall = async () => {
     try {
       ApiCall3(
         'https://api.vedicastroapi.com/v3-json/horoscope/chart-image',
-        { ...data, div: chartype,lang:lang,color:"%23ff3366" ,},
+        { ...data, div: chartype, lang: lang, color: "%23ff3366", },
       ).then(response => {
         // console.log(response?.replace(/color:undefined;/g, 'color:black;').replace(/fill:undefined;/g, 'fill:black;'), "transitx")
-        setTransit(response?.replaceAll("font-weight:bold","font-weight:bold;color:#ffff"))
-        console.log(response,"transit")
+        setTransit(response?.replaceAll("font-weight:bold", "font-weight:bold;color:#ffff"))
+        console.log(response, "transit")
       });
 
     } catch (error) {
@@ -236,7 +236,7 @@ const KundliDetails = ({ navigation, route }) => {
 
   useEffect(() => {
     chatcall()
-  }, [chartype,lang])
+  }, [chartype, lang])
 
   const DivisionalHeader = ({ item }) => (
     <TouchableOpacity
@@ -301,11 +301,11 @@ const KundliDetails = ({ navigation, route }) => {
     );
     ApiCall2('https://api.vedicastroapi.com/v3-json/dashas/current-mahadasha-full', data).then(
       response => {
-        console.log('alllxx', response,data);
+        console.log('alllxx', response, data);
 
         setAlldasha(response);
-      },
-    );
+      },
+    );
     ApiCall2('https://api.vedicastroapi.com/v3-json/dashas/maha-dasha', data).then(
       response => {
         console.log('dass', response);
@@ -470,10 +470,10 @@ const KundliDetails = ({ navigation, route }) => {
   //   );
   // };
 
-  const PlanetTable = ({ item ,index}) => (
+  const PlanetTable = ({ item, index }) => (
     <View style={{ width: '100%' }}>
-      <View style={{ flexDirection: 'row', width: '100%' ,backgroundColor:index%2==0?"white":'rgba(255,255,0,.2)'}}>
-      <Text
+      <View style={{ flexDirection: 'row', width: '100%', backgroundColor: index % 2 == 0 ? "white" : 'rgba(255,255,0,.2)' }}>
+        <Text
           style={{
             width: 73,
             marginVertical: 5,
@@ -500,18 +500,18 @@ const KundliDetails = ({ navigation, route }) => {
 
   return (
     <View style={{ flex: 1, backgroundColor: 'white' }}>
- <View style={[globalStyles.rowflex,{paddingHorizontal:5}]}>
-        <PageHeader name={'Kundli Detail'} navigation={navigation}/>
-        <View style={{flexDirection:"row",alignItems:'center'}}>
-        <Text style={[globalStyles.text,{marginRight:2}]}>{'हिं'}</Text>
-        <Switch
-          onValueChange={toggleLanguage}
-          value={isHindi}
-        />
-                <Text style={[globalStyles.text,]}>{'En'}</Text>
+      <View style={[globalStyles.rowflex, { paddingHorizontal: 5 }]}>
+        <PageHeader name={'Kundli Detail'} navigation={navigation} />
+        <View style={{ flexDirection: "row", alignItems: 'center' }}>
+          <Text style={[globalStyles.text, { marginRight: 2 }]}>{'हिं'}</Text>
+          <Switch
+            onValueChange={toggleLanguage}
+            value={isHindi}
+          />
+          <Text style={[globalStyles.text,]}>{'En'}</Text>
+        </View>
       </View>
-        </View>    
-          <ActivityIndicator
+      <ActivityIndicator
         size={'large'}
         color={Colours.PrimaryColor}
         animating={isLoading}
@@ -583,7 +583,7 @@ const KundliDetails = ({ navigation, route }) => {
             <Text style={[styles.HeadTabBarText, { color: check == 6 ? "white" : "black" }]}>Report</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={()=>setcheck(7)}
+            onPress={() => setcheck(7)}
             style={[
               styles.HeadTabBarButton,
               check == 7 && styles.HeadTabBarButtonSelected,
@@ -634,18 +634,18 @@ const KundliDetails = ({ navigation, route }) => {
               <Text style={styles.detailKey}>Latitude</Text>
               <Text style={styles.detailAnswer}>{lat}</Text>
             </View>
-            
+
             <View style={styles.DetailBox}>
               <Text style={styles.detailKey}>longitude</Text>
               <Text style={styles.detailAnswer}>{lon}</Text>
             </View>
 
-            {papasmaya&&Object.entries(papasmaya)?.filter((item)=>((item[0]!=='life_stone')&&item[0]!=='lucky_stone')&&item[0]!=='fortune_stone').map((item,index)=>(
-              <View style={[globalStyles.rowflex,{paddingHorizontal:20,paddingVertical:8,borderBottomWidth:1,borderColor:'rgba(0,0,0,.3)',backgroundColor:index%2==0?"white":'rgba(255,255,0,.2)'}]}>
-                <Text style={[globalStyles.text2]}>{item[0]?.replace("_"," ")}</Text>
+            {papasmaya && Object.entries(papasmaya)?.filter((item) => ((item[0] !== 'life_stone') && item[0] !== 'lucky_stone') && item[0] !== 'fortune_stone').map((item, index) => (
+              <View style={[globalStyles.rowflex, { paddingHorizontal: 20, paddingVertical: 8, borderBottomWidth: 1, borderColor: 'rgba(0,0,0,.3)', backgroundColor: index % 2 == 0 ? "white" : 'rgba(255,255,0,.2)' }]}>
+                <Text style={[globalStyles.text2]}>{item[0]?.replace("_", " ")}</Text>
                 <Text style={[globalStyles.text2]}>{item[1]}</Text>
               </View>
-              
+
             ))}
             {/* <View style={styles.DetailBox}>
               <Text style={styles.detailKey}>Sunrise</Text>
@@ -830,82 +830,82 @@ const KundliDetails = ({ navigation, route }) => {
         //     </View>
         //   ) : null}
         // </View>
-         <ScrollView>
-            <View style={{ flex: 1, alignItems: 'center', paddingVertical: 20 }}>
-          {check !== 9 && <View style={[globalStyles.rowflex, { width: "90%", marginVertical: 15 }]}>
-            {types?.map((item) => (
-              <TouchableOpacity onPress={() => {setchatrype(item?.value); setDivision(false) }} style={{ padding: 3, borderRadius: 2,  borderColor: theme.colors.primary, borderBottomWidth: chartype == item?.value ? 1.5 : 0, paddingHorizontal: 5 }}><Text style={[globalStyles.text2, { }]}>{item?.name}</Text></TouchableOpacity>
-            ))}
-                          <TouchableOpacity onPress={() => {setchatrype('sun'); setDivision(true)}} style={{ padding: 3, borderRadius: 2,  borderColor: theme.colors.primary, borderBottomWidth: division ? 1.5 : 0, paddingHorizontal: 5 }}><Text style={[globalStyles.text2, { }]}>Divisional</Text></TouchableOpacity>
+        <ScrollView>
+          <View style={{ flex: 1, alignItems: 'center', paddingVertical: 20 }}>
+            {check !== 9 && <View style={[globalStyles.rowflex, { width: "90%", marginVertical: 15 }]}>
+              {types?.map((item) => (
+                <TouchableOpacity onPress={() => { setchatrype(item?.value); setDivision(false) }} style={{ padding: 3, borderRadius: 2, borderColor: theme.colors.primary, borderBottomWidth: chartype == item?.value ? 1.5 : 0, paddingHorizontal: 5 }}><Text style={[globalStyles.text2, {}]}>{item?.name}</Text></TouchableOpacity>
+              ))}
+              <TouchableOpacity onPress={() => { setchatrype('sun'); setDivision(true) }} style={{ padding: 3, borderRadius: 2, borderColor: theme.colors.primary, borderBottomWidth: division ? 1.5 : 0, paddingHorizontal: 5 }}><Text style={[globalStyles.text2, {}]}>Divisional</Text></TouchableOpacity>
 
-          </View>}
-          {division&&check !== 9 &&
-          <View style={{height:35,marginBottom:20}}>
-             <ScrollView horizontal contentContainerStyle={{height:30}} >
-            {types2?.map((item) => (
-              <TouchableOpacity onPress={() => setchatrype(item?.value)} style={{ padding: 3,marginRight:10, borderRadius: 10, backgroundColor: chartype == item?.value ? theme.colors.primary : 'white', borderColor: 'rgba(0,0,0,.3)', borderWidth: chartype == item?.value ? 0 : 1, paddingHorizontal: 10 }}><Text style={[globalStyles.text2, { color: chartype == item?.value ? "white" : "black" }]}>{lang=='hi'?item?.hindiName:item?.name}</Text></TouchableOpacity>
-            ))}
-          </ScrollView></View>}
-          <SvgXml xml={Transit?.length > 207 && Transit?.substring(203)} />
-          {check==2&&<View>
-          <Text style={[globalStyles.text,{marginTop:20,marginLeft:10},]}>Planets</Text>
+            </View>}
+            {division && check !== 9 &&
+              <View style={{ height: 35, marginBottom: 20 }}>
+                <ScrollView horizontal contentContainerStyle={{ height: 30 }} >
+                  {types2?.map((item) => (
+                    <TouchableOpacity onPress={() => setchatrype(item?.value)} style={{ padding: 3, marginRight: 10, borderRadius: 10, backgroundColor: chartype == item?.value ? theme.colors.primary : 'white', borderColor: 'rgba(0,0,0,.3)', borderWidth: chartype == item?.value ? 0 : 1, paddingHorizontal: 10 }}><Text style={[globalStyles.text2, { color: chartype == item?.value ? "white" : "black" }]}>{lang == 'hi' ? item?.hindiName : item?.name}</Text></TouchableOpacity>
+                  ))}
+                </ScrollView></View>}
+            <SvgXml xml={Transit?.length > 207 && Transit?.substring(203)} />
+            {check == 2 && <View>
+              <Text style={[globalStyles.text, { marginTop: 20, marginLeft: 10 },]}>Planets</Text>
 
-<ScrollView horizontal >
-{/* <Text style={styles.heading}>Planets</Text> */}
-<View style={[styles.TableContainer,]}>
-  <View style={styles.TableTop}>
-    <Text style={styles.TableHeading1}>Planet</Text>
-    <Text style={styles.TableHeading}>Sign</Text>
-    <Text style={styles.TableHeading}>Lord</Text>
-    <Text style={styles.TableHeading}>Degree</Text>
-    <Text style={styles.TableHeading}>House</Text>
-  </View>
-  <FlatList data={PlanetData?.slice(0, 10)} renderItem={PlanetTable} />
-</View>
-</ScrollView>
-          </View>}
-        </View>
-         </ScrollView>
+              <ScrollView horizontal >
+                {/* <Text style={styles.heading}>Planets</Text> */}
+                <View style={[styles.TableContainer,]}>
+                  <View style={styles.TableTop}>
+                    <Text style={styles.TableHeading1}>Planet</Text>
+                    <Text style={styles.TableHeading}>Sign</Text>
+                    <Text style={styles.TableHeading}>Lord</Text>
+                    <Text style={styles.TableHeading}>Degree</Text>
+                    <Text style={styles.TableHeading}>House</Text>
+                  </View>
+                  <FlatList data={PlanetData?.slice(0, 10)} renderItem={PlanetTable} />
+                </View>
+              </ScrollView>
+            </View>}
+          </View>
+        </ScrollView>
       ) : null}
 
       {check == 4 ? (
         <ScrollView>
           {/* <Text style={styles.heading}>Dasha</Text> */}
-          <ScrollView contentContainerStyle={{paddingHorizontal:15,marginTop:10}} horizontal={true}>
-          {alldasha&&
-            Object.keys(alldasha)?.filter((ite)=>!ite?.includes('order'))?.map((item)=>(
-            <TouchableOpacity onPress={()=>setSelecteddasha(item)} style={[{padding:10,borderRadius:10,borderWidth:1,borderColor:theme.colors.primary,marginRight:10,backgroundColor:selecteddasha==item?theme.colors.primary:'white'}]}>
-<Text style={[globalStyles.text, { color: selecteddasha == item ? "white" : "black" }]}>
-  {item.charAt(0).toUpperCase() + item.slice(1).toLowerCase()}
-</Text>
-            </TouchableOpacity>
-            ))
-          }
+          <ScrollView contentContainerStyle={{ paddingHorizontal: 15, marginTop: 10 }} horizontal={true}>
+            {alldasha &&
+              Object.keys(alldasha)?.filter((ite) => !ite?.includes('order'))?.map((item) => (
+                <TouchableOpacity onPress={() => setSelecteddasha(item)} style={[{ padding: 10, borderRadius: 10, borderWidth: 1, borderColor: theme.colors.primary, marginRight: 10, backgroundColor: selecteddasha == item ? theme.colors.primary : 'white' }]}>
+                  <Text style={[globalStyles.text, { color: selecteddasha == item ? "white" : "black" }]}>
+                    {item.charAt(0).toUpperCase() + item.slice(1).toLowerCase()}
+                  </Text>
+                </TouchableOpacity>
+              ))
+            }
           </ScrollView>
 
-          <View style={{marginTop:10,borderColor:'black',}}>
-          {alldasha&& alldasha?.[selecteddasha]?.map((item,index)=>(
-              <View style={[globalStyles.rowflex,{justifyContent:"center",borderBottomWidth:1,width:"95%",borderLeftWidth:1,marginLeft:15,borderRightWidth:1,borderTopWidth:index==0?1:0,backgroundColor:index%2==0?"white":'rgba(255,255,0,.2)'}]}>
-                <View style={{width:"30%",borderColor:'black',}}>
-                 <Text style={[globalStyles.text]}>{item?.name}
-                 </Text>
+          <View style={{ marginTop: 10, borderColor: 'black', }}>
+            {alldasha && alldasha?.[selecteddasha]?.map((item, index) => (
+              <View style={[globalStyles.rowflex, { justifyContent: "center", borderBottomWidth: 1, width: "95%", borderLeftWidth: 1, marginLeft: 15, borderRightWidth: 1, borderTopWidth: index == 0 ? 1 : 0, backgroundColor: index % 2 == 0 ? "white" : 'rgba(255,255,0,.2)' }]}>
+                <View style={{ width: "30%", borderColor: 'black', }}>
+                  <Text style={[globalStyles.text]}>{item?.name}
+                  </Text>
                 </View>
-                <View style={{width:1,backgroundColor:'black',height:'100%',marginHorizontal:5}}></View>
-                <View style={{width:"30%",borderColor:'black',paddingVertical:5,paddingHorizontal:5}}>
-                <Text style={[globalStyles.text2]}>{item?.start?.toString()?.replace('GMT+0000 (Coordinated Universal Time)','')}
-                </Text>
+                <View style={{ width: 1, backgroundColor: 'black', height: '100%', marginHorizontal: 5 }}></View>
+                <View style={{ width: "30%", borderColor: 'black', paddingVertical: 5, paddingHorizontal: 5 }}>
+                  <Text style={[globalStyles.text2]}>{item?.start?.toString()?.replace('GMT+0000 (Coordinated Universal Time)', '')}
+                  </Text>
                 </View>
-                <View style={{width:1,backgroundColor:'black',height:'100%',marginHorizontal:5}}></View>
+                <View style={{ width: 1, backgroundColor: 'black', height: '100%', marginHorizontal: 5 }}></View>
 
-                <View style={{width:"32%",borderColor:'black',paddingVertical:5,paddingHorizontal:5,}}>
-                 <Text style={[globalStyles.text2]}>{item?.end?.toString()?.replace('GMT+0000 (Coordinated Universal Time)','')}
-                 </Text>
+                <View style={{ width: "32%", borderColor: 'black', paddingVertical: 5, paddingHorizontal: 5, }}>
+                  <Text style={[globalStyles.text2]}>{item?.end?.toString()?.replace('GMT+0000 (Coordinated Universal Time)', '')}
+                  </Text>
                 </View>
               </View>
-           ))}
+            ))}
           </View>
-          
-        
+
+
         </ScrollView>
       ) : null}
 
@@ -967,38 +967,38 @@ const KundliDetails = ({ navigation, route }) => {
           </View>
         </ScrollView>
       ) : null}
-      {check==7&&gems&&<View style={[{flex:1,padding:20}]}>
-      <ScrollView style={styles.container}>
-      <Text style={styles.title}>{gems.name} ({gems.other_name})</Text>
-      <Text style={styles.subtitle}>Planet: {gems.planet}</Text>
-      <Text style={styles.sectionTitle}>Description</Text>
-      <Text style={styles.text}>{gems.description}</Text>
+      {check == 7 && gems && <View style={[{ flex: 1, padding: 20 }]}>
+        <ScrollView style={styles.container}>
+          <Text style={styles.title}>{gems.name} ({gems.other_name})</Text>
+          <Text style={styles.subtitle}>Planet: {gems.planet}</Text>
+          <Text style={styles.sectionTitle}>Description</Text>
+          <Text style={styles.text}>{gems.description}</Text>
 
-      <Text style={styles.sectionTitle}>Good Results</Text>
-      {gems.good_results.map((result, index) => (
-        <Text key={index} style={styles.listItem}>• {result}</Text>
-      ))}
+          <Text style={styles.sectionTitle}>Good Results</Text>
+          {gems.good_results.map((result, index) => (
+            <Text key={index} style={styles.listItem}>• {result}</Text>
+          ))}
 
-      <Text style={styles.sectionTitle}>Cures</Text>
-      {gems.diseases_cure.map((disease, index) => (
-        <Text key={index} style={styles.listItem}>• {disease}</Text>
-      ))}
+          <Text style={styles.sectionTitle}>Cures</Text>
+          {gems.diseases_cure.map((disease, index) => (
+            <Text key={index} style={styles.listItem}>• {disease}</Text>
+          ))}
 
-      <Text style={styles.sectionTitle}>Flaws & Their Effects</Text>
-      {gems.flaw_results.map((flaw, index) => (
-        <Text key={index} style={styles.listItem}>• {flaw.flaw_type}: {flaw.flaw_effects}</Text>
-      ))}
+          <Text style={styles.sectionTitle}>Flaws & Their Effects</Text>
+          {gems.flaw_results.map((flaw, index) => (
+            <Text key={index} style={styles.listItem}>• {flaw.flaw_type}: {flaw.flaw_effects}</Text>
+          ))}
 
-      <Text style={styles.sectionTitle}>Time to Wear</Text>
-      <Text style={styles.text}>{gems.time_to_wear}</Text>
+          <Text style={styles.sectionTitle}>Time to Wear</Text>
+          <Text style={styles.text}>{gems.time_to_wear}</Text>
 
-      <Text style={styles.sectionTitle}>Wearing Method</Text>
-      <Text style={styles.text}>{gems.methods}</Text>
+          <Text style={styles.sectionTitle}>Wearing Method</Text>
+          <Text style={styles.text}>{gems.methods}</Text>
 
-      <Text style={styles.sectionTitle}>Mantra</Text>
-      <Text style={styles.mantra}>{gems.mantra}</Text>
-    </ScrollView></View>}
-    <CustomButton style={{backgroundColor:theme.colors.primary}} onPressfuntion={()=>shareLink()} text={'Share'}/>
+          <Text style={styles.sectionTitle}>Mantra</Text>
+          <Text style={styles.mantra}>{gems.mantra}</Text>
+        </ScrollView></View>}
+      <CustomButton style={{ backgroundColor: theme.colors.primary }} onPressfuntion={() => shareLink()} text={'Share'} />
     </View>
   );
 };
@@ -1104,7 +1104,7 @@ const styles = StyleSheet.create({
   DetailBox: {
     flexDirection: 'row',
     paddingVertical: 5,
-    paddingVertical:8,borderBottomWidth:1,borderColor:'rgba(0,0,0,.3)',    
+    paddingVertical: 8, borderBottomWidth: 1, borderColor: 'rgba(0,0,0,.3)',
     // backgroundColor:Colours.GrayColor,
     // marginHorizontal:-5
   },
@@ -1117,7 +1117,7 @@ const styles = StyleSheet.create({
   DetailBox2: {
     flexDirection: 'row',
     // paddingVertical: 8,
-    paddingVertical:8,borderBottomWidth:1,borderColor:'rgba(0,0,0,.3)',
+    paddingVertical: 8, borderBottomWidth: 1, borderColor: 'rgba(0,0,0,.3)',
     // backgroundColor:Colours.GrayColor,
     backgroundColor: 'rgba(255,255,0,.2)',
     // marginHorizontal: -5,

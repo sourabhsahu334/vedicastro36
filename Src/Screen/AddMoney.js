@@ -86,18 +86,20 @@ const AddMoney = ({navigation, route}) => {
    try {
     // console.log(parseInt(amount))
    const payment = await startpay(amount?parseInt(amount):Amount)
-   if(payment){
+   if(payment && payment.status){
     const data = await http.get('/',{params:{
       method:"addWallet",
       userId:User,
       amount:amount?amount:Amount,
-orderId:new Date().toDateString()
+      orderId:payment?.paymentResult?.transactionId || new Date().getTime().toString()
     }})
     if(data){
       // dispatch(setWallet(amount?amount:Amount))
       navigation.replace('Wallet')
     
     }
+   } else {
+     Alert.alert('Payment not completed');
    }
    
    } catch (error) {

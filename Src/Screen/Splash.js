@@ -23,8 +23,13 @@ const Splash = () => {
         const response = await axios.get(Global.BASE_URL + `myProfile&userId=${storedUserID}`);
         const name = response?.data?.response?.name;
         const home = name ? "Home" : "Create Profile";
+        const checkuserid = await axios.get(Global.BASE_URL + `checkDevice&userId=${storedUserID}`);
+        console.log(checkuserid)
+        if(checkuserid?.data?.response?.status!=1){
+          return navigation.replace("Login")
+        }
         dispatch(addNavREf("Home"));
-        navigation.navigate(
+        navigation.replace(
           storedUserID == null || storedUserID === '' ? 'Login' : home,
         );
       } catch (error) {

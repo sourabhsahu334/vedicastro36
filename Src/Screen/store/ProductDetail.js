@@ -1,6 +1,6 @@
 
 
-import { View, Text, Image, ToastAndroid, Modal, TouchableWithoutFeedback, Alert } from 'react-native'
+import { View, Text, Image, ToastAndroid, Modal, TouchableWithoutFeedback, Alert, ScrollView, ActivityIndicator } from 'react-native'
 import theme from '../../utils/theme';
 import React, { useEffect, useState } from 'react'
 import Header from '../../Assets/Header'
@@ -23,15 +23,16 @@ const ProductDetail = ({route}) => {
       const [already,setAlready]=useState(false);
       const user = useSelector((state)=>state?.user?.data);
       const [addressModal,setAddresModal]=useState(false);
+      const [loading,setLoading]=useState(false)
 
 
       const placeOrder= async(addressid)=>{
         try {
                    const userid = await  AsyncStorage.getItem('UserID')
+                                   setLoading(true)
               const payment = await startpay(data?.offer_price);
-              if(payment){
-           // console.log(totalPrice,data?.map((item)=>{return item?.productId})?.toString())
-           const res= await http.get("/",{params:{
+              if(payment && payment.status){
+           const res= await axios.get("https://vaidikworldastrology.com/api/activity.php",{params:{
             method:"placeOrder",
             amount:data?.offer_price,
            productId:data?.productId,
@@ -40,10 +41,10 @@ const ProductDetail = ({route}) => {
            userId:userid,
            addressId:addressid
         }});
-          console.log(res?.data,'dd');
-          setAddresModal(false);
-          getdata();
           navigate('Order History',{type:'shop'})
+          setAddresModal(false);
+          setLoading(false)
+
           ToastAndroid.show('Successfully ordered',ToastAndroid.SHORT)
               }
               else{
@@ -52,6 +53,8 @@ const ProductDetail = ({route}) => {
    
         } catch (error) {
             console.log(error)
+            setLoading(false)
+            alert(JSON.stringify(error))
         }
     }
       console.log(user,'user');
@@ -96,8 +99,11 @@ const ProductDetail = ({route}) => {
      const navigation=useNavigation()
   return (
     <View style={{flex:1,backgroundColor:"white"}}>
-      <Header navigation={navigation}/>
-       <View style={[{padding:20,height:"90%"}]}>
+     {
+      loading?<ActivityIndicator size={'large'} color={theme.colors.primary}/>:
+      <View style={{flex:1}}>
+         <Header navigation={navigation}/>
+       <ScrollView style={[{padding:20,}]} contentContainerStyle={{paddingBottom:120}}>
               <Image source={{uri:data?.img}} style={{height:250,width:"100%"}}/>
        <Text style={[{marginVertical:8,marginTop:"auto",color:'black',fontSize:15,fontWeight:'bold'}]}>{data?.product_name}</Text>
        <View style={{flexDirection:"row"}}>
@@ -107,19 +113,22 @@ const ProductDetail = ({route}) => {
        </View>
        <Text style={[{color:"black",marginTop:5,}]}>{data?.content}</Text>
     
-        <View style={[globalStyles.rowflex,{marginTop:"auto"}]}>
+      
+       </ScrollView>
+         <View style={[globalStyles.rowflex,{marginTop:"auto",position:"absolute",bottom:20,paddingHorizontal:20,backgroundColor:'white'}]}>
         <CustomButton width={"49%"} onPressfuntion={()=>addtocart()} text={already?"Go to cart":"Add to cart"} bg={theme.colors.primary}/>
         <CustomButton width={"49%"} onPressfuntion={()=>{setAddresModal(true)}} text={"Buy Now"} marginTop={"auto"} bg={'black'}/>
 
         </View>
-       </View>
        <Modal transparent={true} visible={addressModal} onRequestClose={()=>setAddresModal(false)}>
                 <TouchableWithoutFeedback>
-                    <View style={{flex:.2,backgroundColor:"rgba(0,0,0,.1)"}}></View>
+                    <View style={{flex:.3,backgroundColor:"rgba(0,0,0,.1)"}}></View>
                 </TouchableWithoutFeedback>
                 <Address setModal={setAddresModal} placeOrder={placeOrder}/>
 
             </Modal>
+      </View>
+     }
     </View>
   )
 }

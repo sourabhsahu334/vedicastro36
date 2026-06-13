@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">VaidikWorld</string>
+    <string name="facebook_app_id">1505439064490371</string>
+    <string name="facebook_client_token">0e49e84b674966c2d9fb6b5db60c7597</string>
 </resources>

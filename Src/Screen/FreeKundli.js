@@ -8,7 +8,7 @@ import {
   FlatList,
   Modal,
 } from 'react-native';
-import React, {useRef, useState, useEffect} from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Colours from '../Assets/Colours';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DatePicker from 'react-native-date-picker';
@@ -17,7 +17,7 @@ import theme from '../utils/theme';
 const GLOBAL = require('../Utilities/Global');
 import DateTimePicker from '@react-native-community/datetimepicker';
 
-const FreeKundli = ({navigation}) => {
+const FreeKundli = ({ navigation }) => {
   useEffect(() => {
     // call your function here
     AsyncStorage.getItem('UserID').then(value => {
@@ -47,23 +47,23 @@ const FreeKundli = ({navigation}) => {
 
     return fetch(
       GLOBAL.BASE_URL +
-        `createKundli&userId=${encodeURIComponent(
-          UserID,
-        )}&name=${encodeURIComponent(name)}&dob=${encodeURIComponent(
-          dob,
-        )}&gender=${encodeURIComponent(gender)}&tob=${encodeURIComponent(
-          tob,
-        )}&pob=${encodeURIComponent(POB)}&lat=${encodeURIComponent(
-          latitude,
-        )}&lon=${encodeURIComponent(longitude)}&day=${encodeURIComponent(
-          DOB.getDate(),
-        )}&month=${encodeURIComponent(
-          DOB.getMonth() + 1,
-        )}&year=${encodeURIComponent(
-          DOB.getFullYear(),
-        )}&hour=${encodeURIComponent(
-          TOB.getHours(),
-        )}&minute=${encodeURIComponent(TOB.getMinutes())}`,
+      `createKundli&userId=${encodeURIComponent(
+        UserID,
+      )}&name=${encodeURIComponent(name)}&dob=${encodeURIComponent(
+        dob,
+      )}&gender=${encodeURIComponent(gender)}&tob=${encodeURIComponent(
+        tob,
+      )}&pob=${encodeURIComponent(POB)}&lat=${encodeURIComponent(
+        latitude,
+      )}&lon=${encodeURIComponent(longitude)}&day=${encodeURIComponent(
+        DOB.getDate(),
+      )}&month=${encodeURIComponent(
+        DOB.getMonth() + 1,
+      )}&year=${encodeURIComponent(
+        DOB.getFullYear(),
+      )}&hour=${encodeURIComponent(
+        TOB.getHours(),
+      )}&minute=${encodeURIComponent(TOB.getMinutes())}`,
       {
         method: 'GET',
         headers: {
@@ -73,10 +73,10 @@ const FreeKundli = ({navigation}) => {
         },
       },
     )
-      .then(response => {      
-          navigation.navigate('Kundli');
+      .then(response => {
+        navigation.navigate('Kundli');
       })
-      .catch(response=> {
+      .catch(response => {
         alert('Network Error')
         console.log(response)
       });
@@ -100,7 +100,11 @@ const FreeKundli = ({navigation}) => {
     setPOB(text);
     if (text.length > 4) {
       fetch(
-        `https://api.mapbox.com/geocoding/v5/mapbox.places/${text}}.json?access_token=pk.eyJ1IjoiYXN0cm93aXNkb20iLCJhIjoiY2xoYmhheHdoMHJuZDNkbnM2ZGo1a3N1aSJ9.fRwqQFdkcdTxkBXXayi-BQ`,
+        `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(text)}.json
+?country=IN
+&types=place,locality,neighborhood,address
+&autocomplete=true
+&access_token=pk.eyJ1IjoiYXN0cm93aXNkb20iLCJhIjoiY2xoYmhheHdoMHJuZDNkbnM2ZGo1a3N1aSJ9.fRwqQFdkcdTxkBXXayi-BQ`,
       )
         .then(response => response.json())
         .then(data => {
@@ -202,7 +206,7 @@ const FreeKundli = ({navigation}) => {
     }).start();
   };
   return (
-    <View style={{flex: 1}}>
+    <View style={{ flex: 1 }}>
       <View
         style={{
           width: '100%',
@@ -220,7 +224,7 @@ const FreeKundli = ({navigation}) => {
             justifyContent: 'center',
             alignItems: 'center',
           }}>
-          <Text style={{color: selectedStep > 0 ? '#fff' : 'gray'}}>1</Text>
+          <Text style={{ color: selectedStep > 0 ? '#fff' : 'gray' }}>1</Text>
         </View>
         <View
           style={{
@@ -239,7 +243,7 @@ const FreeKundli = ({navigation}) => {
             justifyContent: 'center',
             alignItems: 'center',
           }}>
-          <Text style={{color: selectedStep > 1 ? '#fff' : 'gray'}}>2</Text>
+          <Text style={{ color: selectedStep > 1 ? '#fff' : 'gray' }}>2</Text>
         </View>
         <View
           style={{
@@ -257,7 +261,7 @@ const FreeKundli = ({navigation}) => {
             justifyContent: 'center',
             alignItems: 'center',
           }}>
-          <Text style={{color: selectedStep > 2 ? '#fff' : 'gray'}}>3</Text>
+          <Text style={{ color: selectedStep > 2 ? '#fff' : 'gray' }}>3</Text>
         </View>
         <View
           style={{
@@ -275,7 +279,7 @@ const FreeKundli = ({navigation}) => {
             justifyContent: 'center',
             alignItems: 'center',
           }}>
-          <Text style={{color: selectedStep > 3 ? '#fff' : 'gray'}}>4</Text>
+          <Text style={{ color: selectedStep > 3 ? '#fff' : 'gray' }}>4</Text>
         </View>
         <View
           style={{
@@ -293,7 +297,7 @@ const FreeKundli = ({navigation}) => {
             justifyContent: 'center',
             alignItems: 'center',
           }}>
-          <Text style={{color: selectedStep > 4 ? '#fff' : 'gray'}}>5</Text>
+          <Text style={{ color: selectedStep > 4 ? '#fff' : 'gray' }}>5</Text>
         </View>
       </View>
       <View
@@ -395,7 +399,7 @@ const FreeKundli = ({navigation}) => {
       {selectedStep == 3 ? (
         <View style={styles.inputBox}>
           <Text style={styles.inputTitle}>Date Of Birth*</Text>
-          <View style={{flexDirection: 'row'}}>
+          <View style={{ flexDirection: 'row' }}>
             <TouchableOpacity
               style={styles.Button}
               onPress={() => setOpen(true)}>
@@ -430,13 +434,13 @@ const FreeKundli = ({navigation}) => {
       {selectedStep == 4 ? (
         <View style={styles.inputBox}>
           <Text style={styles.inputTitle}>Time of Birth*</Text>
-          <View style={{flexDirection: 'row'}}>
+          <View style={{ flexDirection: 'row' }}>
             <TouchableOpacity onPress={() => setOpens(true)}>
               <Text style={styles.date}>
                 {TOB.getHours() + ':' + TOB.getMinutes()}
               </Text>
             </TouchableOpacity>
-         {opens&&<DateTimePicker
+            {opens && <DateTimePicker
               value={TOB ? TOB : new Date(1995, 0, 1, 9, 0)}
               mode="time"
               display="default"
@@ -464,22 +468,22 @@ const FreeKundli = ({navigation}) => {
           />
           <FlatList
             data={places}
-            renderItem={({item}) => (
+            renderItem={({ item }) => (
               <TouchableOpacity
                 onPress={() => handlePlaceSelect(item)}
-                style={{marginLeft: 36}}>
+                style={{ marginLeft: 36 }}>
                 <Text style={styles.place}>{item?.formatted_address}</Text>
               </TouchableOpacity>
             )}
           />
           <Modal visible={openPOBModal}>
-            <View style={{margin: -5, marginTop: 15}}>
-              <View style={{flexDirection: 'row'}}>
-                <Text style={[styles.inputTitle, {textAlign: 'center'}]}>
+            <View style={{ margin: -5, marginTop: 15 }}>
+              <View style={{ flexDirection: 'row' }}>
+                <Text style={[styles.inputTitle, { textAlign: 'center' }]}>
                   Enter Place of Birth
                 </Text>
                 <TouchableOpacity
-                  style={{position: 'absolute', right: 10}}
+                  style={{ position: 'absolute', right: 10 }}
                   onPress={() => setopenPOBModal(false)}>
                   <Text
                     style={{
@@ -499,10 +503,10 @@ const FreeKundli = ({navigation}) => {
               />
               <FlatList
                 data={places}
-                renderItem={({item}) => (
+                renderItem={({ item }) => (
                   <TouchableOpacity
                     onPress={() => handlePlaceSelect(item)}
-                    style={{marginLeft: 36}}>
+                    style={{ marginLeft: 36 }}>
                     <Text
                       style={{
                         fontSize: 14,
@@ -520,7 +524,7 @@ const FreeKundli = ({navigation}) => {
         </View>
       ) : null}
 
-      <View style={{flexDirection: 'row'}}>
+      <View style={{ flexDirection: 'row' }}>
         {selectedStep > 1 ? (
           <TouchableOpacity
             style={{
@@ -556,7 +560,7 @@ const FreeKundli = ({navigation}) => {
                 prev4();
               }
             }}>
-            <Text style={{fontFamily: Family.Regular, color: Colours.light}}>
+            <Text style={{ fontFamily: Family.Regular, color: Colours.light }}>
               Previous
             </Text>
           </TouchableOpacity>
@@ -615,7 +619,7 @@ const FreeKundli = ({navigation}) => {
               }, 1000);
             }
           }}>
-          <Text style={{fontFamily: Family.Regular, color: Colours.light}}>
+          <Text style={{ fontFamily: Family.Regular, color: Colours.light }}>
             Next
           </Text>
         </TouchableOpacity>

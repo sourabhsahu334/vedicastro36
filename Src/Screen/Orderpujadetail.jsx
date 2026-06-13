@@ -1,8 +1,9 @@
 import { View, Text, ScrollView } from 'react-native';
 import React from 'react';
 import { globalStyles } from '../utils/GlobalStyles';
+import { CustomButton } from '../components/CustomButton';
 
-const OrderhistoryDetailPuja = ({ route }) => {
+const OrderhistoryDetailPuja = ({ route, navigation }) => {
   const data = route?.params?.data;
 
   // Array of alternating colors for rows: yellow, orange, light orange
@@ -11,9 +12,9 @@ const OrderhistoryDetailPuja = ({ route }) => {
   return (
     <View style={[globalStyles.container3, { backgroundColor: '#FAF3E0' }]}>
       <ScrollView contentContainerStyle={{ paddingBottom: 100, paddingHorizontal: 20 }}>
-        
+        <CustomButton text="View Invoice" textColor={'white'} onPressfuntion={() => navigation.navigate('Browser', { url: `https://vaidikworldastrology.com/puja_invoice.php?booking_id=${data?.bookingId}` })} />
         {/* Section: Basic Info */}
-        <View style={[globalStyles.card, { padding: 20, backgroundColor: '#fff', borderRadius: 10, marginBottom: 20, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 8, elevation: 3 }]}>
+        <View style={[globalStyles.card, { padding: 20, backgroundColor: '#fff', borderRadius: 10, marginBottom: 20, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 8, elevation: 3, marginTop: 5 }]}>
           <Text style={[globalStyles.text, { fontSize: 18, fontWeight: 'bold', color: '#4A4A4A' }]}>Name: <Text style={{ fontWeight: 'normal', color: '#7D7D7D' }}>{data.name}</Text></Text>
           <Text style={[globalStyles.text, { marginTop: 10, fontSize: 16, color: '#4A4A4A' }]}>Puja Date: <Text style={{ fontWeight: 'normal', color: '#7D7D7D' }}>{data.pujaDate}</Text></Text>
           <Text style={[globalStyles.text, { marginTop: 10, fontSize: 16, color: '#4A4A4A' }]}>Puja Time: <Text style={{ fontWeight: 'normal', color: '#7D7D7D' }}>{data.pujaTime}</Text></Text>
