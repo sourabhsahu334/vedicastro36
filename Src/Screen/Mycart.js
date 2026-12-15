@@ -14,6 +14,7 @@ import { navigate } from '../../App';
 import theme from '../utils/theme';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { startpay } from './Phonepe';
+import { logPurchase } from '../utils/FacebookPixel';
 // import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Mycart = () => {
@@ -78,6 +79,7 @@ const Mycart = () => {
                addressId:addressid
             }});
             console.log(res?.data,'dd');
+            logPurchase(totalPrice, 'INR', { fb_content_type: 'product' });
             setAddresModal(false);
             getdata();
             navigate('Order History',{type:'shop'})

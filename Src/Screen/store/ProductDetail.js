@@ -15,6 +15,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Address from './Address';
 import { http } from '../../utils/AxiosInstance';
 import { startpay } from '../Phonepe';
+import { logPurchase } from '../../utils/FacebookPixel';
 
 const ProductDetail = ({route}) => {
       const data = route?.params?.data;
@@ -41,6 +42,7 @@ const ProductDetail = ({route}) => {
            userId:userid,
            addressId:addressid
         }});
+          logPurchase(parseFloat(data?.offer_price) || 0, 'INR', { fb_content_id: data?.productId, fb_content_type: 'product' });
           navigate('Order History',{type:'shop'})
           setAddresModal(false);
           setLoading(false)

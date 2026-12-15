@@ -14,6 +14,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import DatePicker from 'react-native-date-picker';
 import Family from '../Utilities/Family';
 import theme from '../utils/theme';
+import { logEvent } from '../utils/FacebookPixel';
 const GLOBAL = require('../Utilities/Global');
 import DateTimePicker from '@react-native-community/datetimepicker';
 
@@ -74,6 +75,7 @@ const FreeKundli = ({ navigation }) => {
       },
     )
       .then(response => {
+        logEvent('kundli_created');
         navigation.navigate('Kundli');
       })
       .catch(response => {

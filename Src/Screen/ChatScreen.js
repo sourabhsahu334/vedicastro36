@@ -35,6 +35,7 @@ import { http } from '../utils/AxiosInstance';
 import theme from '../utils/theme';
 import SearchBox from '../components/Search';
 import { sendNotification } from '../../App';
+import { logEvent } from '../utils/FacebookPixel';
 import CountdownTimer from './Counter';
 import BottomNav from '../components/BottomNav';
 const GLOBAL = require('../Utilities/Global');
@@ -169,11 +170,15 @@ const ChatScreen = ({navigation, route,type,back}) => {
         settotalCost(totalCost);
         if (UserBalance >= totalCost) {
           // if(totalCost){
+          const sessionType = type?.toLowerCase() || 'chat';
+          if (sessionType === 'chat') logEvent('chat_session_initiated');
+          else if (sessionType === 'call') logEvent('call_session_initiated');
+          else if (sessionType === 'video') logEvent('video_session_initiated');
           navigation.navigate('Chat Intake Form', {
             AstrologerId: astrologerId,
             url: photo,
             token:token,
-            type:type?.toLowerCase()||"chat"
+            type:sessionType
           });
         } else {
           setmodal(true);
